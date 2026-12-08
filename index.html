@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rain Lume Studio — Your Vision, Our Digital Craft</title>
+    <meta name="description" content="Rain Lume Studio is an independent web design and development studio in Tamil Nadu, India creating modern, responsive, and functional websites for businesses and individuals.">
+    
+    <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Tailwind Configuration preserving the exact palette & typography -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beige: {
+                            50: '#FAF7F2',
+                            100: '#FAF7F2',
+                            200: '#F2ECE4',
+                            300: '#E5DDD3',
+                        },
+                        blush: {
+                            100: '#F7E8E8',
+                            200: '#F2D8D9',
+                            300: '#E2B8BB',
+                            400: '#C88A8E',
+                        },
+                        espresso: {
+                            800: '#3E3632',
+                            900: '#2C2623',
+                        },
+                        taupe: '#6D635E'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(44, 38, 35, 0.06)',
+                        'card': '0 20px 40px -15px rgba(44, 38, 35, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #2C2623;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .glass-nav {
+            background: rgba(250, 247, 242, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .editorial-border {
+            border-color: rgba(44, 38, 35, 0.09);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.45s ease forwards;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .spinner {
+            animation: spin 0.8s linear infinite;
+        }
+    </style>
+</head>
+<body id="top" class="antialiased selection:bg-blush-200 selection:text-espresso-900">
+
+    <!-- =====================================================================
+         1. STICKY GLASSMORPHIC NAVIGATION BAR
+         ===================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b editorial-border transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Identity: Rain Lume Studio -->
+                <a href="#top" class="flex items-center gap-3 group">
+                    <span class="w-10 h-10 rounded-full bg-blush-100 border border-blush-300 flex items-center justify-center font-serif font-bold text-espresso-900 text-lg group-hover:bg-blush-200 transition-colors">
+                        RL
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-xl tracking-tight text-espresso-900 leading-none">
+                            Rain Lume Studio
+                        </span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-taupe mt-1">
+                            Web Design &amp; Development
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 text-sm font-medium text-espresso-800">
+                    <a href="#about" class="hover:text-blush-400 transition-colors py-2">About</a>
+                    <a href="#services" class="hover:text-blush-400 transition-colors py-2">Services</a>
+                    <a href="#process" class="hover:text-blush-400 transition-colors py-2">Process</a>
+                    <a href="#pricing" class="hover:text-blush-400 transition-colors py-2">Pricing</a>
+                    <a href="#contact" class="hover:text-blush-400 transition-colors py-2">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-espresso-900 text-white text-sm font-medium hover:bg-espresso-800 transition-all shadow-soft">
+                        <span>Start a Project</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+
+                    <!-- Mobile Hamburger Button -->
+                    <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-white border editorial-border text-espresso-900 hover:bg-blush-100 transition-colors">
+                        <i data-lucide="menu" id="menu-icon" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b editorial-border px-4 pt-2 pb-6 shadow-card">
+            <nav aria-label="Mobile Navigation" class="flex flex-col space-y-1.5 text-base font-medium text-espresso-900">
+                <a href="#about" class="mobile-link px-4 py-3 rounded-xl hover:bg-beige-100 transition-colors">About the Studio</a>
+                <a href="#services" class="mobile-link px-4 py-3 rounded-xl hover:bg-beige-100 transition-colors">Services</a>
+                <a href="#process" class="mobile-link px-4 py-3 rounded-xl hover:bg-beige-100 transition-colors">Working Process</a>
+                <a href="#pricing" class="mobile-link px-4 py-3 rounded-xl hover:bg-beige-100 transition-colors">Custom Pricing</a>
+                <a href="#contact" class="mobile-link px-4 py-3 rounded-xl hover:bg-beige-100 transition-colors">Contact</a>
+                <div class="pt-2">
+                    <a href="#contact" class="mobile-link w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-espresso-900 text-white font-medium">
+                        <span>Start a Project</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- =====================================================================
+             2. HERO SECTION
+             ===================================================================== -->
+        <section class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
+            <!-- Soft Decorative Background Accents -->
+            <div class="absolute top-20 right-[-10%] w-96 h-96 rounded-full bg-blush-100/70 blur-3xl -z-10 pointer-events-none"></div>
+            <div class="absolute bottom-10 left-[-5%] w-80 h-80 rounded-full bg-beige-200/80 blur-3xl -z-10 pointer-events-none"></div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                    
+                    <!-- Left Column: Editorial Headline & CTAs -->
+                    <div class="lg:col-span-7 space-y-6 animate-fade-up">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border editorial-border shadow-soft">
+                            <span class="w-2 h-2 rounded-full bg-blush-400"></span>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-espresso-800">
+                                Tamil Nadu, India • Open for Freelance Projects
+                            </span>
+                        </div>
+
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[58px] font-semibold text-espresso-900 leading-[1.12] tracking-tight">
+                            Your Vision, <span class="italic font-normal text-espresso-800 underline decoration-blush-300 decoration-4 underline-offset-4">Our Digital Craft.</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-taupe leading-relaxed max-w-xl">
+                            <strong class="text-espresso-900 font-semibold">Rain Lume Studio</strong> is an independent web design and development studio creating modern, responsive, and functional websites for businesses and individuals.
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-espresso-900 text-white text-sm font-semibold hover:bg-espresso-800 transition-all shadow-card">
+                                <span>Discuss Your Project</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-blush-200"></i>
+                            </a>
+                            <a href="#services" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white border editorial-border text-espresso-900 text-sm font-semibold hover:bg-blush-100 transition-all">
+                                <span>Explore Services</span>
+                                <i data-lucide="layers" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+
+                        <!-- Studio Pillars -->
+                        <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-taupe">
+                            <span class="flex items-center gap-1.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-blush-400"></i>
+                                Modern &amp; Responsive Design
+                            </span>
+                            <span class="flex items-center gap-1.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-blush-400"></i>
+                                Tailored to Your Requirements
+                            </span>
+                            <span class="flex items-center gap-1.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-blush-400"></i>
+                                Direct One-on-One Collaboration
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Editorial Studio Craft Card (Preserving Original Aesthetic) -->
+                    <div class="lg:col-span-5 animate-fade-up">
+                        <div class="relative bg-white rounded-3xl p-5 sm:p-6 border editorial-border shadow-card">
+                            <!-- Top Status Strip -->
+                            <div class="flex items-center justify-between pb-4 mb-4 border-b editorial-border">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-blush-300"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-beige-300"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-beige-200"></span>
+                                </div>
+                                <span class="text-[11px] font-medium text-taupe bg-beige-100 px-3 py-1 rounded-full">
+                                    Independent Creative Studio
+                                </span>
+                            </div>
+
+                            <!-- Studio Craft Blueprint Card -->
+                            <div class="rounded-2xl bg-gradient-to-br from-beige-100 via-blush-100 to-white p-6 border editorial-border space-y-5">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-serif italic text-base text-espresso-800">Rain Lume Studio</span>
+                                    <span class="text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-white text-espresso-900 font-semibold border editorial-border">
+                                        Available
+                                    </span>
+                                </div>
+                                
+                                <div class="py-2">
+                                    <p class="font-serif text-2xl sm:text-[26px] text-espresso-900 leading-snug">
+                                        Thoughtful digital presence built with clarity and care.
+                                    </p>
+                                    <p class="text-xs text-taupe mt-2 leading-relaxed">
+                                        Custom-crafted websites designed to help local businesses, cafés, salons, and independent creators stand out online.
+                                    </p>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3 pt-1">
+                                    <div class="bg-white/95 rounded-xl p-3.5 border editorial-border">
+                                        <p class="text-[11px] text-taupe">Focus</p>
+                                        <p class="text-xs font-semibold text-espresso-900 mt-1">Design &amp; Functionality</p>
+                                    </div>
+                                    <div class="bg-white/95 rounded-xl p-3.5 border editorial-border">
+                                        <p class="text-[11px] text-taupe">Based In</p>
+                                        <p class="text-xs font-semibold text-espresso-900 mt-1">Tamil Nadu, India</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Action Link -->
+                            <div class="mt-4 flex items-center justify-between text-xs text-taupe px-1">
+                                <span>Custom solutions for every vision</span>
+                                <a href="#pricing" class="font-semibold text-espresso-900 hover:text-blush-400 transition-colors inline-flex items-center gap-1">
+                                    Custom pricing <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. ABOUT THE STUDIO SECTION
+             ===================================================================== -->
+        <section id="about" class="py-20 bg-white border-y editorial-border">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- Left: Authentic Studio Narrative -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <span class="text-xs font-bold uppercase tracking-widest text-blush-400">
+                            About the Studio
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso-900 leading-tight">
+                            Built from a genuine passion for thoughtful web design and functionality.
+                        </h2>
+                        <div class="space-y-4 text-taupe text-base leading-relaxed">
+                            <p>
+                                I started <strong class="text-espresso-900 font-semibold">Rain Lume Studio</strong> because web development is something I genuinely love doing. Having people appreciate my ability to create clean, well-structured websites encouraged me to recognize and develop this craft further.
+                            </p>
+                            <p>
+                                Today, Rain Lume Studio operates as an independent creative web development studio dedicated to helping businesses and individuals establish a professional, reliable digital presence through thoughtful design and practical functionality.
+                            </p>
+                        </div>
+
+                        <!-- Confirmed Technical Skills & Tools -->
+                        <div class="pt-3">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-espresso-900 mb-3">
+                                Technical Skills &amp; Development Tools
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3.5 py-1.5 rounded-full bg-beige-100 border editorial-border text-xs font-medium text-espresso-900">Python</span>
+                                <span class="px-3.5 py-1.5 rounded-full bg-beige-100 border editorial-border text-xs font-medium text-espresso-900">JavaScript</span>
+                                <span class="px-3.5 py-1.5 rounded-full bg-beige-100 border editorial-border text-xs font-medium text-espresso-900">CSS</span>
+                                <span class="px-3.5 py-1.5 rounded-full bg-blush-100 border border-blush-200 text-xs font-medium text-espresso-900">GitHub</span>
+                                <span class="px-3.5 py-1.5 rounded-full bg-blush-100 border border-blush-200 text-xs font-medium text-espresso-900">AI-Assisted Website Development Tools</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Studio Philosophy Cards (No Personal Photo / No Fake Metrics) -->
+                    <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                        <div class="p-6 rounded-2xl bg-beige-50 border editorial-border">
+                            <div class="w-10 h-10 rounded-xl bg-blush-100 border border-blush-200 flex items-center justify-center text-espresso-900 mb-4">
+                                <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-semibold text-espresso-900">Thoughtful Design &amp; Structure</h3>
+                            <p class="text-sm text-taupe mt-1.5 leading-relaxed">
+                                Every layout is planned around clarity, mobile responsiveness, and ease of navigation so visitors immediately understand what your business offers.
+                            </p>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-beige-50 border editorial-border">
+                            <div class="w-10 h-10 rounded-xl bg-blush-100 border border-blush-200 flex items-center justify-center text-espresso-900 mb-4">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-semibold text-espresso-900">Modern Development Workflow</h3>
+                            <p class="text-sm text-taupe mt-1.5 leading-relaxed">
+                                Combining core web technologies with modern AI-assisted development tools allows Rain Lume Studio to craft refined, functional websites tailored to your goals.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. SERVICES SECTION (All 7 Requested Services)
+             ===================================================================== -->
+        <section id="services" class="py-20 md:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-blush-400">
+                        Services
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso-900 mt-2">
+                        Websites tailored to your business and goals.
+                    </h2>
+                    <p class="text-taupe mt-3 text-base leading-relaxed">
+                        Rain Lume Studio offers seven core website solutions. Specific features, integrations, and functionality are tailored based on your project requirements.
+                    </p>
+                </div>
+
+                <!-- 7 Service Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+                    
+                    <!-- 1. Business Websites -->
+                    <div class="group bg-white rounded-3xl p-7 border editorial-border shadow-soft hover:-translate-y-1 hover:shadow-card transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-beige-100 group-hover:bg-blush-100 transition-colors flex items-center justify-center text-espresso-900 mb-5">
+                                <i data-lucide="building-2" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-espresso-900">Business Websites</h3>
+                            <p class="text-sm text-taupe mt-2.5 leading-relaxed">
+                                Professional, structured websites designed to present your brand story, core services, and contact details clearly across desktop and mobile devices.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t editorial-border">
+                            <button type="button" onclick="selectService('Business Website')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-espresso-900 hover:text-blush-400 transition-colors">
+                                <span>Request a Business Website</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Landing Pages -->
+                    <div class="group bg-white rounded-3xl p-7 border editorial-border shadow-soft hover:-translate-y-1 hover:shadow-card transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-blush-100 group-hover:bg-blush-200 transition-colors flex items-center justify-center text-espresso-900 mb-5">
+                                <i data-lucide="layout-template" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-espresso-900">Landing Pages</h3>
+                            <p class="text-sm text-taupe mt-2.5 leading-relaxed">
+                                Focused single-page websites built around a clear message or campaign—ideal for product launches, promotions, or directing social media visitors to take action.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t editorial-border">
+                            <button type="button" onclick="selectService('Landing Page')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-espresso-900 hover:text-blush-400 transition-colors">
+                                <span>Request a Landing Page</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3. Bakery and Café Websites -->
+                    <div class="group bg-white rounded-3xl p-7 border editorial-border shadow-soft hover:-translate-y-1 hover:shadow-card transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-beige-100 group-hover:bg-blush-100 transition-colors flex items-center justify-center text-espresso-900 mb-5">
+                                <i data-lucide="croissant" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-espresso-900">Bakery and Café Websites</h3>
+                            <p class="text-sm text-taupe mt-2.5 leading-relaxed">
+                                Warm, inviting websites crafted to highlight your menu, signature bakes, location hours, and custom order or table inquiry options as required.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t editorial-border">
+                            <button type="button" onclick="selectService('Bakery or Café Website')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-espresso-900 hover:text-blush-400 transition-colors">
+                                <span>Request a Bakery / Café Site</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4. Beauty Salon Websites -->
+                    <div class="group bg-white rounded-3xl p-7 border editorial-border shadow-soft hover:-translate-y-1 hover:shadow-card transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-blush-100 group-hover:bg-blush-200 transition-colors flex items-center justify-center text-espresso-900 mb-5">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-espresso-900">Beauty Salon Websites</h3>
+                            <p class="text-sm text-taupe mt-2.5 leading-relaxed">
+                                Refined, serene layouts designed for salons, skincare studios, and beauty professionals to showcase treatments, service menus, and appointment inquiry flows.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t editorial-border">
+                            <button type="button" onclick="selectService('Beauty Salon Website')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-espresso-900 hover:text-blush-400 transition-colors">
+                                <span>Request a Beauty Salon Site</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 5. Portfolio Websites -->
+                    <div class="group bg-white rounded-3xl p-7 border editorial-border shadow-soft hover:-translate-y-1 hover:shadow-card transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-beige-100 group-hover:bg-blush-100 transition-colors flex items-center justify-center text-espresso-900 mb-5">
+                                <i data-lucide="briefcase" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-espresso-900">Portfolio Websites</h3>
+                            <p class="text-sm text-taupe mt-2.5 leading-relaxed">
+                                Clean, distraction-free personal and creative portfolios for photographers, artists, consultants, and professionals who want an editorial home online.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t editorial-border">
+                            <button type="button" onclick="selectService('Portfolio Website')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-espresso-900 hover:text-blush-400 transition-colors">
+                                <span>Request a Portfolio Website</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 6. E-commerce Websites -->
+                    <div class="group bg-white rounded-3xl p-7 border editorial-border shadow-soft hover:-translate-y-1 hover:shadow-card transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-blush-100 group-hover:bg-blush-200 transition-colors flex items-center justify-center text-espresso-900 mb-5">
+                                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-espresso-900">E-commerce Websites</h3>
+                            <p class="text-sm text-taupe mt-2.5 leading-relaxed">
+                                Online storefronts structured to display your product catalog clearly, with cart, checkout, or order management features scoped to your store’s specific needs.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t editorial-border">
+                            <button type="button" onclick="selectService('E-commerce Website')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-espresso-900 hover:text-blush-400 transition-colors">
+                                <span>Request an E-commerce Site</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 7. Custom Websites for Small Businesses (Full Width Feature Card on Desktop) -->
+                    <div class="group bg-white rounded-3xl p-7 sm:p-8 border editorial-border shadow-soft hover:-translate-y-1 hover:shadow-card transition-all duration-300 md:col-span-2 lg:col-span-3">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                            <div class="flex flex-col sm:flex-row sm:items-start gap-5">
+                                <div class="w-12 h-12 rounded-2xl bg-beige-100 group-hover:bg-blush-100 transition-colors flex items-center justify-center text-espresso-900 shrink-0">
+                                    <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+                                </div>
+                                <div class="max-w-2xl">
+                                    <h3 class="font-serif text-2xl font-semibold text-espresso-900">Custom Websites for Small Businesses</h3>
+                                    <p class="text-sm text-taupe mt-2 leading-relaxed">
+                                        Have a unique business model or specific workflow? We plan and build custom websites around your exact requirements—from multi-section informational sites to tailored interactive features determined during discovery.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="shrink-0">
+                                <button type="button" onclick="selectService('Custom Website')" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-beige-100 hover:bg-blush-100 text-espresso-900 text-xs font-semibold transition-colors">
+                                    <span>Discuss a Custom Website</span>
+                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Scope & Requirements Transparency Note -->
+                <p class="mt-6 text-xs text-taupe text-center sm:text-left">
+                    * Note: Specific features, integrations, and custom functionality are scoped individually based on your project requirements.
+                </p>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. WORKING PROCESS SECTION (4 Exact Steps)
+             ===================================================================== -->
+        <section id="process" class="py-20 md:py-24 bg-white border-y editorial-border">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-xs font-bold uppercase tracking-widest text-blush-400">
+                        Working Process
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso-900 mt-2">
+                        A clear, collaborative path from idea to launch.
+                    </h2>
+                    <p class="text-taupe mt-3 text-base">
+                        Every project follows four structured stages so you always know what is happening next.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-14">
+                    
+                    <!-- Step 1: Discovery -->
+                    <div class="p-6 rounded-3xl bg-beige-50 border editorial-border relative">
+                        <span class="font-serif text-3xl font-semibold text-blush-400">01</span>
+                        <h3 class="font-serif text-xl font-semibold text-espresso-900 mt-3">Discovery</h3>
+                        <p class="text-sm text-taupe mt-2 leading-relaxed">
+                            Understand the client's business, goals and requirements.
+                        </p>
+                    </div>
+
+                    <!-- Step 2: Design -->
+                    <div class="p-6 rounded-3xl bg-beige-50 border editorial-border relative">
+                        <span class="font-serif text-3xl font-semibold text-blush-400">02</span>
+                        <h3 class="font-serif text-xl font-semibold text-espresso-900 mt-3">Design</h3>
+                        <p class="text-sm text-taupe mt-2 leading-relaxed">
+                            Plan the website layout and visual direction.
+                        </p>
+                    </div>
+
+                    <!-- Step 3: Development -->
+                    <div class="p-6 rounded-3xl bg-beige-50 border editorial-border relative">
+                        <span class="font-serif text-3xl font-semibold text-blush-400">03</span>
+                        <h3 class="font-serif text-xl font-semibold text-espresso-900 mt-3">Development</h3>
+                        <p class="text-sm text-taupe mt-2 leading-relaxed">
+                            Build the website and implement the required functionality.
+                        </p>
+                    </div>
+
+                    <!-- Step 4: Launch -->
+                    <div class="p-6 rounded-3xl bg-beige-50 border editorial-border relative">
+                        <span class="font-serif text-3xl font-semibold text-blush-400">04</span>
+                        <h3 class="font-serif text-xl font-semibold text-espresso-900 mt-3">Launch</h3>
+                        <p class="text-sm text-taupe mt-2 leading-relaxed">
+                            Test the completed website and publish it.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             6. CUSTOM PRICING SECTION
+             ===================================================================== -->
+        <section id="pricing" class="py-20 md:py-24 bg-beige-200/50 border-b editorial-border">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl p-8 sm:p-12 border editorial-border shadow-card text-center space-y-6 relative overflow-hidden">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blush-100 border border-blush-200 text-xs font-semibold uppercase tracking-wider text-espresso-900">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blush-400"></i>
+                        <span>Custom Pricing</span>
+                    </div>
+
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso-900 leading-tight max-w-2xl mx-auto">
+                        Tailored quotes built around what your website actually needs.
+                    </h2>
+
+                    <p class="text-base sm:text-lg text-taupe leading-relaxed max-w-2xl mx-auto">
+                        "Every business has a different vision. Let's discuss your requirements and find the right solution for your project and budget."
+                    </p>
+
+                    <div class="pt-2">
+                        <a href="#contact" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-espresso-900 text-white text-sm font-semibold hover:bg-espresso-800 transition-all shadow-soft">
+                            <span>Request a Custom Quote</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-blush-200"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             7. CONTACT & FUNCTIONAL FORMSPREE INQUIRY SECTION
+             ===================================================================== -->
+        <section id="contact" class="py-20 md:py-24 bg-beige-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    
+                    <!-- Left Column: Studio Contact Details -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="text-xs font-bold uppercase tracking-widest text-blush-400">
+                            Get in Touch
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso-900 leading-tight">
+                            Let’s bring your website vision to life.
+                        </h2>
+                        <p class="text-taupe text-base leading-relaxed">
+                            Share a few details about your business and what you would like to build. Rain Lume Studio will review your inquiry and follow up to discuss the next steps.
+                        </p>
+
+                        <!-- Location & Availability Card -->
+                        <div class="p-5 rounded-2xl bg-white border editorial-border shadow-soft space-y-4">
+                            <div class="flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-blush-100 flex items-center justify-center text-espresso-900 shrink-0 mt-0.5">
+                                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-taupe">Location &amp; Availability</p>
+                                    <p class="text-sm font-semibold text-espresso-900 mt-0.5">Tamil Nadu, India</p>
+                                    <p class="text-xs text-taupe mt-0.5">Open for freelance projects</p>
+                                </div>
+                            </div>
+
+                            <div class="pt-3 border-t editorial-border flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-beige-100 flex items-center justify-center text-espresso-900 shrink-0 mt-0.5">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-taupe">Business Enquiry Email</p>
+                                    <div class="flex items-center justify-between gap-2 mt-0.5">
+                                        <a id="email-text" href="mailto:begamnoorain75@gmail.com" class="text-sm font-semibold text-espresso-900 hover:text-blush-400 transition-colors truncate">
+                                            begamnoorain75@gmail.com
+                                        </a>
+                                        <button type="button" onclick="copyEmail()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blush-100 hover:bg-blush-200 text-espresso-900 text-xs font-semibold transition-colors shrink-0">
+                                            <i data-lucide="copy" class="w-3 h-3"></i>
+                                            <span id="copy-label">Copy</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Verified GitHub Link Only (No Unavailable Social Placeholders) -->
+                        <div class="flex items-center gap-3 pt-1">
+                            <a href="https://github.com/noorainbegam1-glitch" target="_blank" rel="noopener noreferrer" aria-label="Rain Lume Studio on GitHub" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white border editorial-border text-espresso-900 text-xs font-semibold hover:bg-blush-100 transition-colors shadow-soft">
+                                <i data-lucide="github" class="w-4 h-4"></i>
+                                <span>GitHub Profile</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5 text-taupe"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Real Formspree Connected Project Form -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-white rounded-3xl p-7 sm:p-9 border editorial-border shadow-card">
+                            
+                            <!-- Error Alert Banner (Hidden by default; shown only if Formspree or network fails) -->
+                            <div id="form-error-banner" role="alert" aria-live="assertive" class="hidden mb-6 p-4 rounded-2xl bg-blush-100 border border-blush-300 text-espresso-900 space-y-1.5">
+                                <div class="flex items-center gap-2 font-semibold text-sm">
+                                    <i data-lucide="alert-circle" class="w-4 h-4 text-blush-400 shrink-0"></i>
+                                    <span>Unable to send your inquiry right now</span>
+                                </div>
+                                <p id="form-error-detail" class="text-xs text-espresso-800 leading-relaxed pl-6">
+                                    Please check your connection and try again. Your entered details have been preserved.
+                                </p>
+                                <p class="text-xs text-espresso-800 pl-6">
+                                    You can also email directly at <a href="mailto:begamnoorain75@gmail.com" class="underline font-semibold">begamnoorain75@gmail.com</a>.
+                                </p>
+                            </div>
+
+                            <!-- Form Element wired to https://formspree.io/f/xqpbayld -->
+                            <form id="project-form" action="https://formspree.io/f/xqpbayld" method="POST" novalidate class="space-y-5">
+                                <input type="hidden" name="_subject" value="New Website Enquiry — Rain Lume Studio">
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <!-- 1. Full Name (Required) -->
+                                    <div>
+                                        <label for="full-name" class="block text-xs font-semibold uppercase tracking-wider text-espresso-900 mb-2">
+                                            Full Name <span class="text-blush-400">*</span>
+                                        </label>
+                                        <input type="text" id="full-name" name="name" required autocomplete="name" placeholder="Your full name"
+                                            aria-describedby="error-full-name"
+                                            class="w-full px-4 py-3 rounded-xl bg-beige-50 border editorial-border text-sm text-espresso-900 placeholder:text-taupe/60 focus:outline-none focus:ring-2 focus:ring-blush-300 transition-all">
+                                        <p id="error-full-name" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+                                    </div>
+
+                                    <!-- 2. Email Address (Required) -->
+                                    <div>
+                                        <label for="email-address" class="block text-xs font-semibold uppercase tracking-wider text-espresso-900 mb-2">
+                                            Email Address <span class="text-blush-400">*</span>
+                                        </label>
+                                        <input type="email" id="email-address" name="email" required autocomplete="email" placeholder="you@business.com"
+                                            aria-describedby="error-email-address"
+                                            class="w-full px-4 py-3 rounded-xl bg-beige-50 border editorial-border text-sm text-espresso-900 placeholder:text-taupe/60 focus:outline-none focus:ring-2 focus:ring-blush-300 transition-all">
+                                        <p id="error-email-address" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <!-- 3. Business Name (Required) -->
+                                    <div>
+                                        <label for="business-name" class="block text-xs font-semibold uppercase tracking-wider text-espresso-900 mb-2">
+                                            Business Name <span class="text-blush-400">*</span>
+                                        </label>
+                                        <input type="text" id="business-name" name="businessName" required autocomplete="organization" placeholder="Your business or brand name"
+                                            aria-describedby="error-business-name"
+                                            class="w-full px-4 py-3 rounded-xl bg-beige-50 border editorial-border text-sm text-espresso-900 placeholder:text-taupe/60 focus:outline-none focus:ring-2 focus:ring-blush-300 transition-all">
+                                        <p id="error-business-name" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+                                    </div>
+
+                                    <!-- 4. Website Type (Required Dropdown) -->
+                                    <div>
+                                        <label for="website-type" class="block text-xs font-semibold uppercase tracking-wider text-espresso-900 mb-2">
+                                            Website Type <span class="text-blush-400">*</span>
+                                        </label>
+                                        <select id="website-type" name="websiteType" required
+                                            aria-describedby="error-website-type"
+                                            class="w-full px-4 py-3 rounded-xl bg-beige-50 border editorial-border text-sm text-espresso-900 focus:outline-none focus:ring-2 focus:ring-blush-300 transition-all">
+                                            <option value="">Select a website type...</option>
+                                            <option value="Business Website">Business Website</option>
+                                            <option value="Landing Page">Landing Page</option>
+                                            <option value="Bakery or Café Website">Bakery or Café Website</option>
+                                            <option value="Beauty Salon Website">Beauty Salon Website</option>
+                                            <option value="Portfolio Website">Portfolio Website</option>
+                                            <option value="E-commerce Website">E-commerce Website</option>
+                                            <option value="Custom Website">Custom Website</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                        <p id="error-website-type" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+                                    </div>
+                                </div>
+
+                                <!-- 6. Budget Range (Optional) -->
+                                <div>
+                                    <label for="budget-range" class="block text-xs font-semibold uppercase tracking-wider text-espresso-900 mb-2">
+                                        Budget Range <span class="text-taupe font-normal normal-case">(Optional)</span>
+                                    </label>
+                                    <select id="budget-range" name="budget"
+                                        class="w-full px-4 py-3 rounded-xl bg-beige-50 border editorial-border text-sm text-espresso-900 focus:outline-none focus:ring-2 focus:ring-blush-300 transition-all">
+                                        <option value="Not sure yet">Not sure yet</option>
+                                        <option value="Under ₹10,000">Under ₹10,000</option>
+                                        <option value="₹10,000 – ₹25,000">₹10,000 – ₹25,000</option>
+                                        <option value="₹25,000 – ₹50,000">₹25,000 – ₹50,000</option>
+                                        <option value="Above ₹50,000">Above ₹50,000</option>
+                                    </select>
+                                </div>
+
+                                <!-- 5. Project Description (Required) -->
+                                <div>
+                                    <label for="project-description" class="block text-xs font-semibold uppercase tracking-wider text-espresso-900 mb-2">
+                                        Project Description <span class="text-blush-400">*</span>
+                                    </label>
+                                    <textarea id="project-description" name="message" rows="4" required placeholder="Tell us about your business, your goals for the website, and any specific pages or features you need..."
+                                        aria-describedby="error-project-description"
+                                        class="w-full px-4 py-3 rounded-xl bg-beige-50 border editorial-border text-sm text-espresso-900 placeholder:text-taupe/60 focus:outline-none focus:ring-2 focus:ring-blush-300 transition-all"></textarea>
+                                    <p id="error-project-description" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+                                </div>
+
+                                <!-- Submit Button with Loading State Support -->
+                                <div class="pt-1">
+                                    <button type="submit" id="submit-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-espresso-900 text-white text-sm font-semibold hover:bg-espresso-800 disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-soft">
+                                        <span id="submit-btn-text">Send Project Inquiry</span>
+                                        <i data-lucide="send" id="submit-icon" class="w-4 h-4 text-blush-200"></i>
+                                        <svg id="submit-spinner" class="hidden w-4 h-4 text-blush-200 spinner" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Genuine Submission Success Box (Shown ONLY after Formspree returns 200 OK) -->
+                            <div id="form-success" role="status" aria-live="polite" class="hidden text-center py-8 space-y-4 animate-fade-up">
+                                <div class="w-14 h-14 rounded-full bg-blush-100 border border-blush-200 text-espresso-900 flex items-center justify-center mx-auto">
+                                    <i data-lucide="check" class="w-7 h-7"></i>
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso-900">Inquiry Received</h3>
+                                <p class="text-sm text-taupe max-w-md mx-auto leading-relaxed">
+                                    Thank you for reaching out to <strong class="text-espresso-900">Rain Lume Studio</strong>. Your project details have been submitted, and we will get back to you soon.
+                                </p>
+                                <button type="button" onclick="resetForm()" class="px-6 py-2.5 rounded-full bg-beige-100 hover:bg-blush-100 text-espresso-900 text-xs font-semibold transition-colors">
+                                    Send Another Inquiry
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         8. MINIMALIST FOOTER
+         ===================================================================== -->
+    <footer class="bg-white border-t editorial-border py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <p class="font-serif text-xl font-bold text-espresso-900">Rain Lume Studio</p>
+                    <p class="text-xs text-taupe mt-1">
+                        Your Vision, Our Digital Craft. • Tamil Nadu, India
+                    </p>
+                </div>
+
+                <nav aria-label="Footer Navigation" class="flex flex-wrap justify-center gap-6 text-xs font-medium text-taupe">
+                    <a href="#about" class="hover:text-espresso-900 transition-colors">About</a>
+                    <a href="#services" class="hover:text-espresso-900 transition-colors">Services</a>
+                    <a href="#process" class="hover:text-espresso-900 transition-colors">Process</a>
+                    <a href="#pricing" class="hover:text-espresso-900 transition-colors">Pricing</a>
+                    <a href="#contact" class="hover:text-espresso-900 transition-colors">Contact</a>
+                    <a href="https://github.com/noorainbegam1-glitch" target="_blank" rel="noopener noreferrer" class="hover:text-espresso-900 transition-colors">GitHub</a>
+                </nav>
+
+                <p class="text-xs text-taupe">
+                    © <span id="year"></span> Rain Lume Studio. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT FUNCTIONALITY & FORMSPREE INTEGRATION
+         ===================================================================== -->
+    <script>
+        // Initialize Lucide Icons safely
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+        // Set current footer year
+        const yearEl = document.getElementById('year');
+        if (yearEl) {
+            yearEl.textContent = new Date().getFullYear();
+        }
+
+        // 1. Mobile Menu Toggle with ARIA accessibility state
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+
+        // 2. Pre-select Service & Smooth Scroll to Contact Form
+        function selectService(serviceName) {
+            const selectEl = document.getElementById('website-type');
+            if (selectEl) {
+                selectEl.value = serviceName;
+                clearFieldError(selectEl, 'error-website-type');
+            }
+            const contactSection = document.getElementById('contact');
+            if (contactSection) {
+                contactSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // 3. Copy Email Helper (Fallback-safe for all browsers & preview frames)
+        function copyEmail() {
+            const emailText = 'begamnoorain75@gmail.com';
+            const copyLabel = document.getElementById('copy-label');
+            
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            if (copyLabel) {
+                copyLabel.textContent = 'Copied!';
+                setTimeout(() => {
+                    copyLabel.textContent = 'Copy';
+                }, 2000);
+            }
+        }
+
+        // 4. Real Formspree Integration (`https://formspree.io/f/xqpbayld`)
+        const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xqpbayld';
+        const projectForm = document.getElementById('project-form');
+        const formSuccess = document.getElementById('form-success');
+        const formErrorBanner = document.getElementById('form-error-banner');
+        const formErrorDetail = document.getElementById('form-error-detail');
+        const submitBtn = document.getElementById('submit-btn');
+        const submitBtnText = document.getElementById('submit-btn-text');
+        const submitIcon = document.getElementById('submit-icon');
+        const submitSpinner = document.getElementById('submit-spinner');
+
+        let isSubmitting = false;
+
+        function setFieldError(inputEl, errorId, message) {
+            const errorEl = document.getElementById(errorId);
+            if (!inputEl || !errorEl) return;
+            inputEl.setAttribute('aria-invalid', 'true');
+            inputEl.classList.add('border-red-500', 'ring-1', 'ring-red-400');
+            errorEl.textContent = message;
+            errorEl.classList.remove('hidden');
+        }
+
+        function clearFieldError(inputEl, errorId) {
+            const errorEl = document.getElementById(errorId);
+            if (!inputEl || !errorEl) return;
+            inputEl.removeAttribute('aria-invalid');
+            inputEl.classList.remove('border-red-500', 'ring-1', 'ring-red-400');
+            errorEl.textContent = '';
+            errorEl.classList.add('hidden');
+        }
+
+        function validateForm() {
+            let isValid = true;
+            const fullName = document.getElementById('full-name');
+            const emailAddress = document.getElementById('email-address');
+            const businessName = document.getElementById('business-name');
+            const websiteType = document.getElementById('website-type');
+            const projectDesc = document.getElementById('project-description');
+
+            clearFieldError(fullName, 'error-full-name');
+            clearFieldError(emailAddress, 'error-email-address');
+            clearFieldError(businessName, 'error-business-name');
+            clearFieldError(websiteType, 'error-website-type');
+            clearFieldError(projectDesc, 'error-project-description');
+
+            if (!fullName.value.trim()) {
+                setFieldError(fullName, 'error-full-name', 'Please enter your full name.');
+                isValid = false;
+            }
+
+            const emailVal = emailAddress.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailVal) {
+                setFieldError(emailAddress, 'error-email-address', 'Please enter your email address.');
+                isValid = false;
+            } else if (!emailRegex.test(emailVal)) {
+                setFieldError(emailAddress, 'error-email-address', 'Please enter a valid email address.');
+                isValid = false;
+            }
+
+            if (!businessName.value.trim()) {
+                setFieldError(businessName, 'error-business-name', 'Please enter your business or brand name.');
+                isValid = false;
+            }
+
+            if (!websiteType.value.trim()) {
+                setFieldError(websiteType, 'error-website-type', 'Please select a website type.');
+                isValid = false;
+            }
+
+            if (!projectDesc.value.trim()) {
+                setFieldError(projectDesc, 'error-project-description', 'Please describe your project requirements.');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // Clear inline field errors as user types/changes
+        ['full-name', 'email-address', 'business-name', 'website-type', 'project-description'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', () => clearFieldError(el, 'error-' + id));
+                el.addEventListener('change', () => clearFieldError(el, 'error-' + id));
+            }
+        });
+
+        function setLoadingState(loading) {
+            isSubmitting = loading;
+            submitBtn.disabled = loading;
+            if (loading) {
+                submitBtnText.textContent = 'Sending Inquiry...';
+                submitIcon.classList.add('hidden');
+                submitSpinner.classList.remove('hidden');
+            } else {
+                submitBtnText.textContent = 'Send Project Inquiry';
+                submitIcon.classList.remove('hidden');
+                submitSpinner.classList.add('hidden');
+            }
+        }
+
+        if (projectForm) {
+            projectForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                // Prevent duplicate submissions
+                if (isSubmitting) return;
+
+                // Hide previous submission error banner
+                formErrorBanner.classList.add('hidden');
+
+                // Run client-side validation
+                if (!validateForm()) {
+                    const firstInvalid = projectForm.querySelector('[aria-invalid="true"]');
+                    if (firstInvalid) firstInvalid.focus();
+                    return;
+                }
+
+                setLoadingState(true);
+
+                try {
+                    const formData = new FormData(projectForm);
+                    const response = await fetch(FORMSPREE_ENDPOINT, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    let result = {};
+                    try {
+                        result = await response.json();
+                    } catch (_) {
+                        // Non-JSON response fallback
+                    }
+
+                    if (response.ok) {
+                        // Genuine Formspree confirmation received
+                        projectForm.reset();
+                        projectForm.classList.add('hidden');
+                        formSuccess.classList.remove('hidden');
+                    } else {
+                        // Preserve user inputs and surface Formspree's error message
+                        const apiError = (result && Array.isArray(result.errors) && result.errors.length > 0)
+                            ? result.errors.map(err => err.message).join(' ')
+                            : 'Formspree could not process the submission (Status ' + response.status + '). If this form was just created, please verify its activation link in your inbox.';
+                        formErrorDetail.textContent = apiError;
+                        formErrorBanner.classList.remove('hidden');
+                    }
+                } catch (networkErr) {
+                    // Network failure — preserve all entered form data
+                    formErrorDetail.textContent = 'A network error occurred while connecting to the form service. Your entered details have been saved—please try again.';
+                    formErrorBanner.classList.remove('hidden');
+                } finally {
+                    setLoadingState(false);
+                }
+            });
+        }
+
+        function resetForm() {
+            if (projectForm) {
+                projectForm.reset();
+                projectForm.classList.remove('hidden');
+            }
+            if (formSuccess) {
+                formSuccess.classList.add('hidden');
+            }
+            if (formErrorBanner) {
+                formErrorBanner.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
